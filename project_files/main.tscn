@@ -2,11 +2,15 @@
 
 [ext_resource type="Script" path="res://main.gd" id="1_pblrv"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_qq2im"]
-size = Vector3(0.1, 0.1, 0.1)
+[sub_resource type="BoxMesh" id="BoxMesh_mshhh"]
+size = Vector3(0.09, 0.02, 0.1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_4k37o"]
-size = Vector3(0.1, 0.1, 0.1)
+[sub_resource type="CylinderMesh" id="CylinderMesh_4hw0b"]
+top_radius = 0.008
+bottom_radius = 0.009
+height = 0.075
+radial_segments = 8
+rings = 1
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_pblrv")
@@ -18,14 +22,58 @@ script = ExtResource("1_pblrv")
 [node name="LeftController" type="XRController3D" parent="XROrigin3D"]
 tracker = &"left_hand"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/LeftController"]
-mesh = SubResource("BoxMesh_qq2im")
+[node name="HandLeftRoot" type="Node3D" parent="XROrigin3D/LeftController"]
+
+[node name="Palm" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandLeftRoot"]
+mesh = SubResource("BoxMesh_mshhh")
+
+[node name="IndexFinger" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandLeftRoot"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.032, 0, -0.08)
+mesh = SubResource("CylinderMesh_4hw0b")
+
+[node name="Thumb" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandLeftRoot"]
+transform = Transform3D(0.707107, 0.707107, -3.09086e-08, 0, -4.37114e-08, -1, -0.707107, 0.707107, -3.09086e-08, -0.055, 0, -0.015)
+mesh = SubResource("CylinderMesh_4hw0b")
+
+[node name="MiddleFinger" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandLeftRoot"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.011, 0, -0.08)
+mesh = SubResource("CylinderMesh_4hw0b")
+
+[node name="RingFinger" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandLeftRoot"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.011, 0, -0.08)
+mesh = SubResource("CylinderMesh_4hw0b")
+
+[node name="LittleFinger" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandLeftRoot"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.032, 0, -0.08)
+mesh = SubResource("CylinderMesh_4hw0b")
+
+[node name="HandRightRoot2" type="Node3D" parent="XROrigin3D/LeftController"]
+
+[node name="Palm" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandRightRoot2"]
+mesh = SubResource("BoxMesh_mshhh")
+
+[node name="IndexFinger" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandRightRoot2"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.032, 0, -0.08)
+mesh = SubResource("CylinderMesh_4hw0b")
+
+[node name="Thumb" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandRightRoot2"]
+transform = Transform3D(0.707107, -0.707107, 3.09086e-08, 0, -4.37114e-08, -1, 0.707107, 0.707107, -3.09086e-08, 0.055, 0, -0.015)
+mesh = SubResource("CylinderMesh_4hw0b")
+
+[node name="MiddleFinger" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandRightRoot2"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.011, 0, -0.08)
+mesh = SubResource("CylinderMesh_4hw0b")
+
+[node name="RingFinger" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandRightRoot2"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.011, 0, -0.08)
+mesh = SubResource("CylinderMesh_4hw0b")
+
+[node name="LittleFinger" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandRightRoot2"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.032, 0, -0.08)
+mesh = SubResource("CylinderMesh_4hw0b")
 
 [node name="RightController" type="XRController3D" parent="XROrigin3D"]
 tracker = &"right_hand"
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightController"]
-mesh = SubResource("BoxMesh_4k37o")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
