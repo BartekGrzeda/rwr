@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Przełęcz • WebXR"
+config/name="RWR – WebXR"
 boot_splash/bg_color=Color(0.065, 0.16, 0.22, 1)
 boot_splash/image="res://assets/splash.png"
 boot_splash/fullsize=false

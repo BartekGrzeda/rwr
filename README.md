@@ -1,4 +1,4 @@
-# Przełęcz · Godot 4.3 WebXR
+# RWR – WebXR
 
 Poligon do ćwiczenia lokomocji na tarasie o wymiarach 20 × 20 m. Każda płyta ma bok 1 m. Dwie skrzynie mają boki 1 m i 0,7 m, a pasiasta kolumna ma 3 m wysokości. Przy starcie pod stopami znajduje się róża wiatrów.
 
@@ -48,4 +48,4 @@ Preset Web używa GL Compatibility i wyłącza wątki. Aplikacja jest bez dźwi�
 
 ## Publikacja
 
-W [Settings → Pages](https://github.com/BartekGrzeda/rwr/settings/pages) zapisz dotychczasowe źródło, a następnie ustaw **Deploy from a branch → lab03-hands-locomotion → /docs → Save**. Po zakończeniu wdrożenia odśwież stronę w goglach. Wersję rozpoznasz po tytule „Przełęcz” i czerwonej bramie. Aby wrócić do wcześniejszego wydania, przywróć poprzednie źródło Pages.
+W [Settings → Pages](https://github.com/BartekGrzeda/rwr/settings/pages) zapisz dotychczasowe źródło, a następnie ustaw **Deploy from a branch → lab03-hands-locomotion → /docs → Save**. Po zakończeniu wdrożenia odśwież stronę w goglach. Wersję rozpoznasz po tytule „RWR – WebXR” i czerwonej bramie. Aby wrócić do wcześniejszego wydania, przywróć poprzednie źródło Pages.
