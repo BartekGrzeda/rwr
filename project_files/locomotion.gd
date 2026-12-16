@@ -37,6 +37,7 @@ func _physics_process(delta: float) -> void:
 func move_stick(stick: Vector2, delta: float) -> void:
     if stick.length() < deadzone or stick.is_zero_approx():
         return
+    # Pomijamy pochylenie głowy, żeby ruch pozostał poziomy.
     var forward := -xr_camera.global_basis.z
     forward.y = 0.0
     if forward.length_squared() < 0.0001:
@@ -57,6 +58,7 @@ func snap_turn(stick: Vector2) -> void:
     if not _turn_armed or absf(stick.x) < turn_threshold:
         return
     _turn_armed = false
+    # Obracamy układ wokół głowy, także gdy gracz odszedł od środka.
     var head := xr_camera.global_position
     var angle := -signf(stick.x) * deg_to_rad(snap_degrees)
     var next := global_transform

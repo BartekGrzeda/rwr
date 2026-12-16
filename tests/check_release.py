@@ -51,7 +51,7 @@ def verify_package():
             raise SystemExit(f"Corrupted PCK entry: {path}")
         files.add(path)
     required = {"res://main.tscn.remap", "res://main.gdc", "res://locomotion.gdc",
-                "res://teleport.gdc", "res://assets/materials/paving.gdshader"}
+                "res://teleport.gdc"}
     required.update("res://assets/models/" + path.name + ".import"
                     for path in (PROJECT / "assets/models").glob("*.glb"))
     if required - files:

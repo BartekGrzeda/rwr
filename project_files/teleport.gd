@@ -70,5 +70,5 @@ func teleport_now() -> void:
     var target := ray.get_collision_point()
     var cam_offset := xr_camera.global_position - xr_origin.global_position
     cam_offset.y = 0.0
-    # Jedyna dopuszczona podłoga leży dokładnie na y = 0.
+    # Odejmujemy przesunięcie głowy w XZ, aby cel znalazł się pod oczami.
     xr_origin.global_position = Vector3(target.x, 0.0, target.z) - cam_offset

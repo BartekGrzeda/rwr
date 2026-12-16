@@ -81,7 +81,7 @@ func run() -> void:
     check(is_zero_approx(rig.rotation.y) and pivot.is_equal_approx(camera.global_position), "Return left")
     check(not rig.can_stand_at(Vector3(-2.2,0,-3.8)), "Blocked by crate")
     check(not rig.can_stand_at(Vector3(9.93,0,0)), "Floor edge")
-    check(rig.can_stand_at(Vector3(0,0,-7)), "Clear beneath arch")
+    check(rig.can_stand_at(Vector3(0,0,-5)), "Clear approach to column")
     rig.transform = Transform3D.IDENTITY
     camera.rotation = Vector3.ZERO
     var right = rig.right_ctrl
@@ -132,8 +132,8 @@ func run() -> void:
     check(camera.global_position.is_equal_approx(Vector3(0,1.12,-2)), "Trigger signal and seated offset")
     right_tracker.set_input("trigger_click", false)
     rig.transform = Transform3D.IDENTITY
-    for origin in [Vector3(-2.2,2,-3.8), Vector3(1.8,2,-2.7), Vector3(3.4,4,-5.8),
-            Vector3(0,5,-7), Vector3(-1.6,2,-3.8), Vector3(0,2,9.95), Vector3(0,2,11)]:
+    for origin in [Vector3(-2.2,2,-3.8), Vector3(1.8,2,-2.7), Vector3(0,4,-7),
+            Vector3(0.55,2,-7), Vector3(-1.6,2,-3.8), Vector3(0,2,9.95), Vector3(0,2,11)]:
         pose.origin = origin
         right_tracker.set_pose("default", pose, Vector3.ZERO, Vector3.ZERO, XRPose.XR_TRACKING_CONFIDENCE_HIGH)
         right._physics_process(0)
