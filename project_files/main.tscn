@@ -1,17 +1,37 @@
-[gd_scene load_steps=35 format=3 uid="uid://cm3o867xhq15i"]
-
+[gd_scene load_steps=39 format=3 uid="uid://cm3o867xhq15i"]
 [ext_resource type="Script" path="res://main.gd" id="1_pblrv"]
-
 [ext_resource type="PackedScene" path="res://assets/models/hand_left.glb" id="2_left"]
 [ext_resource type="PackedScene" path="res://assets/models/hand_right.glb" id="3_right"]
-
 [ext_resource type="PackedScene" path="res://assets/models/valley.glb" id="4_valley"]
 [ext_resource type="PackedScene" path="res://assets/models/terrace.glb" id="5_court"]
 [ext_resource type="Shader" path="res://assets/materials/paving.gdshader" id="6_stone"]
-
 [ext_resource type="Script" path="res://locomotion.gd" id="7_move"]
-
 [ext_resource type="Script" path="res://teleport.gd" id="8_teleport"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="9_icon"]
+
+[sub_resource type="StyleBoxFlat" id="GoldButton"]
+bg_color = Color(1, 0.72, 0.29, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.02, 0.1, 0.15, 0.3)
+shadow_size = 8
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="HoverButton"]
+bg_color = Color(1, 0.84, 0.53, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="Message"]
+bg_color = Color(0.045, 0.14, 0.2, 0.92)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [sub_resource type="StandardMaterial3D" id="TargetGlow"]
 shading_mode = 0
@@ -127,19 +147,28 @@ sky = SubResource("Sky_ba3pr")
 ambient_light_source = 2
 ambient_light_color = Color(0.80, 0.88, 1, 1)
 ambient_light_sky_contribution = 0.0
-ambient_light_energy = 0.61
+ambient_light_energy = 0.67
 reflected_light_source = 2
+fog_enabled = true
+fog_light_color = Color(0.82, 0.87, 0.92, 1)
+fog_density = 0.006
+fog_sky_affect = 0.0
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_pblrv")
 
 [node name="XROrigin3D" type="XROrigin3D" parent="."]
+visible = false
 script = ExtResource("7_move")
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+near = 0.03
+far = 155.0
 
 [node name="LeftController" type="XRController3D" parent="XROrigin3D"]
 tracker = &"left_hand"
+visible = false
+show_when_tracked = true
 
 [node name="HandLeftRoot" type="Node3D" parent="XROrigin3D/LeftController"]
 
@@ -147,11 +176,14 @@ tracker = &"left_hand"
 
 [node name="RightController" type="XRController3D" parent="XROrigin3D"]
 tracker = &"right_hand"
+visible = false
+show_when_tracked = true
 script = ExtResource("8_teleport")
 
 [node name="TeleportRay" type="RayCast3D" parent="XROrigin3D/RightController"]
 enabled = true
 target_position = Vector3(0, 0, -10)
+hit_from_inside = true
 collision_mask = 3
 
 [node name="TeleportMarker" type="MeshInstance3D" parent="XROrigin3D/RightController"]
@@ -179,12 +211,89 @@ cast_shadow = 0
 
 [node name="HandRight" parent="XROrigin3D/RightController/HandRightRoot" instance=ExtResource("3_right")]
 
+[node name="Preview" type="Camera3D" parent="."]
+position = Vector3(0, 1.6, 0.85)
+rotation_degrees = Vector3(-4, 0, 0)
+current = true
+fov = 68.0
+far = 155.0
+
+[node name="Left" parent="Preview" instance=ExtResource("2_left")]
+position = Vector3(-0.213, -0.154, -0.247)
+rotation_degrees = Vector3(2, -8, -6)
+
+[node name="Right" parent="Preview" instance=ExtResource("3_right")]
+position = Vector3(0.213, -0.154, -0.247)
+rotation_degrees = Vector3(2, 8, 6)
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
+[node name="Brand" type="TextureRect" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 80.0
+offset_bottom = 80.0
+texture = ExtResource("9_icon")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="CanvasLayer"]
+offset_left = 92.0
+offset_top = 21.0
+offset_right = 278.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.06, 0.16, 0.23, 1)
+theme_override_font_sizes/font_size = 28
+text = "Przełęcz"
+
+[node name="Subtitle" type="Label" parent="CanvasLayer"]
+offset_left = 94.0
+offset_top = 57.0
+offset_right = 260.0
+offset_bottom = 77.0
+theme_override_colors/font_color = Color(0.06, 0.16, 0.23, 1)
+theme_override_font_sizes/font_size = 14
+text = "Godot  /  WebXR"
+
 [node name="Button" type="Button" parent="CanvasLayer"]
-offset_right = 8.0
-offset_bottom = 8.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -103.0
+offset_top = -126.0
+offset_right = 103.0
+offset_bottom = -68.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.05, 0.15, 0.21, 1)
+theme_override_colors/font_hover_color = Color(0.05, 0.15, 0.21, 1)
+theme_override_colors/font_pressed_color = Color(0.05, 0.15, 0.21, 1)
+theme_override_colors/font_focus_color = Color(0.05, 0.15, 0.21, 1)
+theme_override_styles/normal = SubResource("GoldButton")
+theme_override_styles/hover = SubResource("HoverButton")
+theme_override_styles/pressed = SubResource("HoverButton")
 text = "Enter VR"
+
+[node name="Guide" type="Label" parent="CanvasLayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -259.0
+offset_top = -54.0
+offset_right = 259.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("Message")
+text = "Lewy drążek · ruch      Prawy drążek · obrót      Prawy spust · teleport"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Level" type="Node3D" parent="."]
 
@@ -274,7 +383,7 @@ shape = SubResource("Lantern")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Level"]
 rotation_degrees = Vector3(-43, -55, 0)
 light_color = Color(1, 0.91, 0.78, 1)
-light_energy = 1.04
+light_energy = 0.67
 shadow_enabled = true
 shadow_opacity = 0.87
 directional_shadow_mode = 1
