@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://cm3o867xhq15i"]
+[gd_scene load_steps=28 format=3 uid="uid://cm3o867xhq15i"]
 
 [ext_resource type="Script" path="res://main.gd" id="1_pblrv"]
 
@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" path="res://assets/models/valley.glb" id="4_valley"]
 [ext_resource type="PackedScene" path="res://assets/models/terrace.glb" id="5_court"]
 [ext_resource type="Shader" path="res://assets/materials/paving.gdshader" id="6_stone"]
+
+[ext_resource type="Script" path="res://locomotion.gd" id="7_move"]
 
 [sub_resource type="ShaderMaterial" id="Stone"]
 shader = ExtResource("6_stone")
@@ -96,6 +98,7 @@ reflected_light_source = 2
 script = ExtResource("1_pblrv")
 
 [node name="XROrigin3D" type="XROrigin3D" parent="."]
+script = ExtResource("7_move")
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
 
