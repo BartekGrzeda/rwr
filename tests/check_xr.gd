@@ -44,6 +44,15 @@ func run() -> void:
         else:
             check(shape.size.is_equal_approx(dims), key)
 
+    check(not rig.visible and scene.get_node("Preview").current, "Preview camera outside VR")
+    check(scene.get_node("Level/Floor").is_in_group("teleport_floor"), "Floor allowlist")
+    check(get_nodes_in_group("teleport_floor").size() == 1, "Only the floor is a teleport surface")
+    for hz in [30, 60, 90]:
+        rig.position = Vector3.ZERO
+        for frame in range(hz):
+            rig.move_stick(Vector2(0, 0.3), 1.0 / hz)
+        check(rig.position.is_equal_approx(Vector3(0,0,-2.5)), "Constant speed at %d Hz" % hz)
+    rig.position = Vector3.ZERO
     camera.position = Vector3(0.43, 1.65, -0.28)
     rig.move_stick(Vector2(0.05, 0.1), 0.2)
     check(rig.position.is_zero_approx(), "Deadzone")
@@ -91,6 +100,7 @@ func run() -> void:
     right_tracker.set_pose("default", pose, Vector3.ZERO, Vector3.ZERO, XRPose.XR_TRACKING_CONFIDENCE_HIGH)
     left_tracker.set_pose("default", Transform3D.IDENTITY, Vector3.ZERO, Vector3.ZERO, XRPose.XR_TRACKING_CONFIDENCE_HIGH)
     check(right.get_has_tracking_data(), "Synthetic tracking")
+    check(right.visible and rig.left_ctrl.visible, "Show both tracked hands")
     left_tracker.set_input("thumbstick", Vector2(0,1))
     rig._physics_process(0.1)
     check(rig.position.is_equal_approx(Vector3(0,0,-0.25)), "Left controller drives movement")
@@ -131,15 +141,22 @@ func run() -> void:
         right.button_pressed.emit("trigger_click")
         right._physics_process(0)
         check(rig.transform == Transform3D.IDENTITY, "Rejected teleport at %s" % origin)
+    pose = Transform3D(Basis(Vector3.RIGHT, PI/2), Vector3(0,-1,-2))
+    right_tracker.set_pose("default", pose, Vector3.ZERO, Vector3.ZERO, XRPose.XR_TRACKING_CONFIDENCE_HIGH)
+    right._physics_process(0)
+    check(right.ray.is_colliding() and not right.marker.visible, "Underside of floor denied")
     # A descending ray hits the side of a box first, with valid floor behind.
     pose = Transform3D(Basis(Vector3.RIGHT, -0.3), Vector3(-2.2,1.4,-1.0))
     right_tracker.set_pose("default", pose, Vector3.ZERO, Vector3.ZERO, XRPose.XR_TRACKING_CONFIDENCE_HIGH)
     right._physics_process(0)
     check(right.ray.is_colliding() and not right.marker.visible, "No teleport through obstacles")
+    right.request_teleport()
     for tracker in source.trackers:
         XRServer.remove_tracker(tracker)
     right._physics_process(0)
     check(not right.marker.visible and not right.get_has_tracking_data(), "Tracking lost")
+    check(not right.visible and not rig.left_ctrl.visible, "No phantom hands after loss of tracking")
+    check(rig.position.is_zero_approx(), "No delayed teleport after losing tracking")
     scene.webxr_interface = null
     print("XR checks: %d / %d passed" % [checks-failures,checks])
     quit(1 if failures else 0)
