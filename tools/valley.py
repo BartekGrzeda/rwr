@@ -29,9 +29,9 @@ def crown(x, y, z, r, h, color, n=7):
 def peak(x, z, radius, height, tint):
     base = [(cos(i*tau/15), sin(i*tau/15), rng.uniform(.72,1.15)) for i in range(15)]
     rings = []
-    for t, w in [(-.22,1.35), (.22,.84), (.57,.44), (.76,.255), (1,.035)]:
+    for t, w in [(-.22,1.35), (.22,.84), (.51,.44), (.68,.31), (1,.035)]:
         rings.append([(x+a*radius*w*s, height*(t+rng.uniform(-.025,.025)*
-                       (4 if t==.76 else 1)), z+b*radius*w*s) for a,b,s in base])
+                       (4 if t==.68 else 1)), z+b*radius*w*s) for a,b,s in base])
     skyline.loft(rings, lambda j,i: 'fff6ed' if j==3 or j==-1 else tint)
 
 
@@ -61,12 +61,12 @@ def landscape():
     for i in range(20):
         a = i*tau/20
         peak(64*sin(a),-64*cos(a),rng.uniform(16,26),
-             22 if i==0 else rng.uniform(10,24),rng.choice(['8296b5','869bbc','9aacc3']))
-        crown(41*cos(a),rng.uniform(11,16),41*sin(a),rng.uniform(4,8),1.2,'fffcf0')
+             16 if i==0 else rng.uniform(10,24),rng.choice(['8296b5','869bbc','9aacc3']))
+        crown(41*cos(a),rng.uniform(14,19),41*sin(a),rng.uniform(3.5,6),.85,'fffcf0')
     for i in range(25):
         a = (i+.35)*tau/25
-        crown(40*sin(a),0,40*cos(a),rng.uniform(7,13),rng.uniform(3,8),'467689')
-        crown(31*sin(a),-1,31*cos(a),rng.uniform(5,9),rng.uniform(1.7,4.7),'39686f')
+        crown(40*sin(a),-2,40*cos(a),rng.uniform(7,13),rng.uniform(3,6),'598598')
+        crown(31*sin(a),-1.6,31*cos(a),rng.uniform(5,9),rng.uniform(1.7,3.8),'42767b')
     for side in range(4):
         for i in range(15):
             x = (i-7)*1.7
@@ -78,7 +78,7 @@ def landscape():
         for i in range(20):
             x,z = (i-9.5),11.2
             x,z = [(x,z),(-z,x),(x,-z),(z,x)][side]
-            crown(x,-.95,z,1.35,rng.uniform(.85,1.5),'536775',5)
+            crown(x, -1.7 if min(abs(x),abs(z))<3 else -.95, z,1.35,rng.uniform(.85,1.5),'536775',5)
             if abs(x)>3 and abs(z)>3:
                 crown(x,.18,z,1,rng.uniform(.4,1),rng.choice(['427956','78a54e','b8b94f']),5)
 

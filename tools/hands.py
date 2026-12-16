@@ -17,7 +17,7 @@ def hand(side):
             ring.append(point(x+u*cos(angle), y+height*sin(tau*i/count), depth-u*sin(angle)))
         return ring
 
-    skin = 'eea078'
+    skin = 'd79f88'
     # Taper from the wrist into the thenar eminence and curved knuckle line.
     profile = [(-1, 0), (-.94, .64), (-.67, .92), (-.23, 1), (.24, .97), (.68, .80),
                (.95, .53), (1, -.06), (.88, -.67), (.48, -.92), (0, -.77), (-.6, -1), (-.93, -.65)]
@@ -31,7 +31,7 @@ def hand(side):
     # Proximal, middle and distal phalanges. Rounded tip and recessed nail border.
     def finger(rows, angle=0):
         rings = [oval(*r, angle) for r in rows]
-        mesh.loft(rings, lambda j, i: 'e99470' if j in (2, 5) else skin)
+        mesh.loft(rings, lambda j, i: 'd2947b' if j in (2, 5) else skin)
         nail = []
         for j, f in ((-4, .44), (-3, .56), (-2, .38)):
             x, y, z, w, h = rows[j]
@@ -39,7 +39,7 @@ def hand(side):
                          for t in (-f, 0, f)])
         for a, b in zip(nail, nail[1:]):
             for i in range(2):
-                mesh.face([a[i], a[i+1], b[i+1], b[i]], 'ffd1b3', (0, 1, 0))
+                mesh.face([a[i], a[i+1], b[i+1], b[i]], 'ffddc6', (0, 1, 0))
 
     for x, base, length, width, spread, bend in [
             (-31, 94, 82, 10.6, -7, 9), (-10, 98, 89, 10.8, -1, 14),
