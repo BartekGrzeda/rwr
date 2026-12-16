@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://cm3o867xhq15i"]
+[gd_scene load_steps=35 format=3 uid="uid://cm3o867xhq15i"]
 
 [ext_resource type="Script" path="res://main.gd" id="1_pblrv"]
 
@@ -10,6 +10,42 @@
 [ext_resource type="Shader" path="res://assets/materials/paving.gdshader" id="6_stone"]
 
 [ext_resource type="Script" path="res://locomotion.gd" id="7_move"]
+
+[ext_resource type="Script" path="res://teleport.gd" id="8_teleport"]
+
+[sub_resource type="StandardMaterial3D" id="TargetGlow"]
+shading_mode = 0
+albedo_color = Color(0.1, 1, 0.9, 1)
+
+[sub_resource type="StandardMaterial3D" id="TargetEdge"]
+shading_mode = 0
+albedo_color = Color(0.03, 0.14, 0.19, 1)
+
+[sub_resource type="TorusMesh" id="TargetRing"]
+material = SubResource("TargetGlow")
+inner_radius = 0.156
+outer_radius = 0.192
+rings = 40
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="TargetBorder"]
+material = SubResource("TargetEdge")
+inner_radius = 0.135
+outer_radius = 0.214
+rings = 40
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="TargetDot"]
+material = SubResource("TargetGlow")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.016
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="AimLine"]
+material = SubResource("TargetGlow")
+size = Vector3(0.004, 0.004, 1)
 
 [sub_resource type="ShaderMaterial" id="Stone"]
 shader = ExtResource("6_stone")
@@ -111,6 +147,33 @@ tracker = &"left_hand"
 
 [node name="RightController" type="XRController3D" parent="XROrigin3D"]
 tracker = &"right_hand"
+script = ExtResource("8_teleport")
+
+[node name="TeleportRay" type="RayCast3D" parent="XROrigin3D/RightController"]
+enabled = true
+target_position = Vector3(0, 0, -10)
+collision_mask = 3
+
+[node name="TeleportMarker" type="MeshInstance3D" parent="XROrigin3D/RightController"]
+top_level = true
+visible = false
+mesh = SubResource("TargetRing")
+cast_shadow = 0
+
+[node name="Border" type="MeshInstance3D" parent="XROrigin3D/RightController/TeleportMarker"]
+position = Vector3(0, -0.009, 0)
+scale = Vector3(1, 0.2, 1)
+mesh = SubResource("TargetBorder")
+cast_shadow = 0
+
+[node name="Center" type="MeshInstance3D" parent="XROrigin3D/RightController/TeleportMarker"]
+mesh = SubResource("TargetDot")
+cast_shadow = 0
+
+[node name="Beam" type="MeshInstance3D" parent="XROrigin3D/RightController"]
+visible = false
+mesh = SubResource("AimLine")
+cast_shadow = 0
 
 [node name="HandRightRoot" type="Node3D" parent="XROrigin3D/RightController"]
 

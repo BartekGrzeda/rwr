@@ -95,8 +95,14 @@ func _webxr_on_select(input_source_id: int) -> void:
   print("Select: " + str(input_source_id))
 
   var tracker: XRPositionalTracker = webxr_interface.get_input_source_tracker(input_source_id)
-  var xform = tracker.get_pose('default').transform
-  print (xform.origin)
+  if not tracker:
+    return
+  var pose := tracker.get_pose('default')
+  if pose:
+    print(pose.transform.origin)
+  var right := $XROrigin3D/RightController
+  if tracker == XRServer.get_tracker(right.tracker):
+    right.request_teleport()
 
 func _webxr_on_select_start(input_source_id: int) -> void:
   print("Select Start: " + str(input_source_id))
