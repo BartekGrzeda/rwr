@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://cm3o867xhq15i"]
+[gd_scene load_steps=15 format=3 uid="uid://cm3o867xhq15i"]
 
 [ext_resource type="Script" path="res://main.gd" id="1_pblrv"]
 
@@ -19,9 +19,16 @@ size = Vector2(20, 20)
 size = Vector3(20, 0.1, 20)
 
 [sub_resource type="BoxMesh" id="BoxMesh_sqav1"]
-size = Vector3(2, 0.5, -3)
+size = Vector3(1, 1, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3pcib"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_small"]
+size = Vector3(0.7, 0.7, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_small"]
+size = Vector3(0.7, 0.7, 0.7)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_ix8i6"]
 top_radius = 0.4
@@ -77,33 +84,33 @@ mesh = SubResource("CylinderMesh_4hw0b")
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.032, 0, -0.08)
 mesh = SubResource("CylinderMesh_4hw0b")
 
-[node name="HandRightRoot2" type="Node3D" parent="XROrigin3D/LeftController"]
+[node name="RightController" type="XRController3D" parent="XROrigin3D"]
+tracker = &"right_hand"
 
-[node name="Palm" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandRightRoot2"]
+[node name="HandRightRoot" type="Node3D" parent="XROrigin3D/RightController"]
+
+[node name="Palm" type="MeshInstance3D" parent="XROrigin3D/RightController/HandRightRoot"]
 mesh = SubResource("BoxMesh_mshhh")
 
-[node name="IndexFinger" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandRightRoot2"]
+[node name="IndexFinger" type="MeshInstance3D" parent="XROrigin3D/RightController/HandRightRoot"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.032, 0, -0.08)
 mesh = SubResource("CylinderMesh_4hw0b")
 
-[node name="Thumb" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandRightRoot2"]
+[node name="Thumb" type="MeshInstance3D" parent="XROrigin3D/RightController/HandRightRoot"]
 transform = Transform3D(0.707107, -0.707107, 3.09086e-08, 0, -4.37114e-08, -1, 0.707107, 0.707107, -3.09086e-08, 0.055, 0, -0.015)
 mesh = SubResource("CylinderMesh_4hw0b")
 
-[node name="MiddleFinger" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandRightRoot2"]
+[node name="MiddleFinger" type="MeshInstance3D" parent="XROrigin3D/RightController/HandRightRoot"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.011, 0, -0.08)
 mesh = SubResource("CylinderMesh_4hw0b")
 
-[node name="RingFinger" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandRightRoot2"]
+[node name="RingFinger" type="MeshInstance3D" parent="XROrigin3D/RightController/HandRightRoot"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.011, 0, -0.08)
 mesh = SubResource("CylinderMesh_4hw0b")
 
-[node name="LittleFinger" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandRightRoot2"]
+[node name="LittleFinger" type="MeshInstance3D" parent="XROrigin3D/RightController/HandRightRoot"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.032, 0, -0.08)
 mesh = SubResource("CylinderMesh_4hw0b")
-
-[node name="RightController" type="XRController3D" parent="XROrigin3D"]
-tracker = &"right_hand"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -124,6 +131,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 shape = SubResource("BoxShape3D_bmkow")
 
 [node name="Box1" type="MeshInstance3D" parent="Level"]
+position = Vector3(-2.2, 0.5, -3.8)
 mesh = SubResource("BoxMesh_sqav1")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Level/Box1"]
@@ -132,16 +140,16 @@ mesh = SubResource("BoxMesh_sqav1")
 shape = SubResource("BoxShape3D_3pcib")
 
 [node name="Box2" type="MeshInstance3D" parent="Level"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, -5)
-mesh = SubResource("BoxMesh_sqav1")
+position = Vector3(1.8, 0.35, -2.7)
+mesh = SubResource("BoxMesh_small")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Level/Box2"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Level/Box2/StaticBody3D"]
-shape = SubResource("BoxShape3D_3pcib")
+shape = SubResource("BoxShape3D_small")
 
 [node name="Column" type="MeshInstance3D" parent="Level"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -7)
+position = Vector3(3.4, 1.5, -5.8)
 mesh = SubResource("CylinderMesh_ix8i6")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Level/Column"]
